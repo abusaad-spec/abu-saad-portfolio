@@ -11,18 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Extract site files from zip
         run: |
           unzip -o abu-saad-portfolio.zip
           cp abu-saad-portfolio/index.html ./index.html
-          mkdir -p blazer-frames
-          cp abu-saad-portfolio/blazer-frames/*.webp blazer-frames/
-          echo "Frame count: $(ls blazer-frames | wc -l)"
-          rm -rf abu-saad-portfolio abu-saad-portfolio.zip
+          mkdir -p blazer-cut
+          cp abu-saad-portfolio/blazer-cut/*.webp blazer-cut/
+          echo "Frame count: $(ls blazer-cut | wc -l)"
+          rm -rf abu-saad-portfolio abu-saad-portfolio.zip blazer-frames
+
       - name: Commit extracted files
         run: |
           git config user.name "abusaad-spec"
           git config user.email "saadabusaad54@gmail.com"
           git add -A
-          git commit -m "Add portfolio site files" || echo "Nothing to commit"
+          git commit -m "Update portfolio to scroll-intro version" || echo "Nothing to commit"
           git push
